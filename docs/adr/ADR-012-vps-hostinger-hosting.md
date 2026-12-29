@@ -1,6 +1,6 @@
 # ADR-012: Hosting de la API y la web en el VPS de Hostinger (preparado, pendiente de corte)
 
-**Estado:** Propuesto — infraestructura lista en el repo, **sin publicar** (Railway + Vercel siguen sirviendo producción)
+**Estado:** Aceptado (dic 2026): el VPS será el **único** hosting de API y web; Railway y Vercel se abandonan. Infraestructura lista en el repo, **pendiente de ejecutar el corte** (hasta entonces Railway + Vercel siguen sirviendo producción)
 **Fecha:** Diciembre 2026
 **Módulos afectados:** Infraestructura (hosting de `apps/api` y `apps/web`)
 **Reemplaza parcialmente:** la viñeta «VPS genérico (ej. Hostinger) descartado para esta fase» de `CLAUDE.md` §3 (Infraestructura por fase)
@@ -30,7 +30,7 @@ GitHub Actions por SSH), pero **sin ejecutar ni publicar nada** hasta decidir el
 ## Alternativas consideradas
 
 1. **Quedarse en Railway + Vercel y pagar Vercel Pro:** válido y de menor carga operativa; descartado por ahora por costo
-   recurrente adicional y porque el VPS ya está pagado y subutilizado. Sigue siendo el plan B (no se desmantela hasta el corte).
+   recurrente adicional y porque el VPS ya está pagado y subutilizado. Descartado por decisión del dueño: Railway y Vercel se abandonan; solo se mantienen vivos hasta completar el corte y mientras haya apps móviles viejas en uso.
 2. **Todo en Railway (web incluida):** lo que decía CLAUDE.md; elimina Vercel pero mantiene el costo de Railway por servicio.
 3. **Docker/Compose en el VPS:** más aislamiento, pero rompe la convención del resto de sistemas del VPS (PM2) y añade una capa
    que el equipo no usa hoy en producción.

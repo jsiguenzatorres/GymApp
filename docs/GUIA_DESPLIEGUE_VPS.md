@@ -1,6 +1,6 @@
 # Guía de despliegue de GymApp en el VPS de Hostinger
 
-> **Estado: LISTO, NO PUBLICADO.** Todo lo necesario está en el repo (carpeta `deploy/`, un workflow manual y esta guía),
+> **Estado: LISTO, PENDIENTE DE EJECUTAR EL CORTE. Decisión (dic 2026): el VPS será el único hosting; Railway y Vercel se abandonan.** Todo lo necesario está en el repo (carpeta `deploy/`, un workflow manual y esta guía),
 > pero **nada se ejecutó en el VPS** y GymApp **sigue publicado en Railway (API) + Vercel (web)**. Nada de lo de aquí
 > arranca solo: el workflow nuevo es solo manual y los scripts los corrés vos en el VPS.
 >
@@ -174,7 +174,7 @@ workflow (y **desactivar `cd.yml`**, o se desplegaría en los dos lados).
 
 ---
 
-## 5. El corte desde Railway/Vercel (cuando decidas pasar a producción en el VPS)
+## 5. El corte desde Railway/Vercel (Railway y Vercel se abandonan; este es el orden para no cortar el servicio)
 
 Orden recomendado, con la lista de lo que hoy apunta a Railway/Vercel y hay que cambiar:
 
@@ -191,8 +191,8 @@ Orden recomendado, con la lista de lo que hoy apunta a Railway/Vercel y hay que 
    funcionando. Cambiar de dominio: sección 7.
 4. **Apagar** la API en Railway antes de un «:00» (ver advertencia de crons) y la web en Vercel (con un solo dominio nuevo, Vercel
    deja de recibir tráfico; además el plan Hobby de Vercel no permite uso comercial).
-5. Activar el disparador `push` de `deploy-vps.yml` y desactivar `cd.yml`.
-6. Actualizar CLAUDE.md §3 (infraestructura) — hoy dice que Railway aloja la web, y la realidad actual es Railway (API) + Vercel (web).
+5. **Cuando el VPS ya esté sirviendo bien:** en `deploy-vps.yml` cambiar el disparador a `push` en `main` y **borrar `cd.yml`**, `railway.toml`, `railway.web.toml` y `.vercelignore` (hasta ese momento `cd.yml` sigue desplegando a Railway/Vercel en cada push; borrarlo antes deja la producción actual sin actualizaciones, y activar el `push` antes de que existan los secretos del VPS haría fallar cada push).
+6. Cancelar las suscripciones de Railway y Vercel solo después del punto 3 (app móvil) y de confirmar que ya no llega tráfico a ellos. Pasar CLAUDE.md §3 y el workflow de CI/CD a «solo VPS».
 
 ## 6. Operación diaria
 
