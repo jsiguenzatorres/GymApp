@@ -1,0 +1,6 @@
+# Los scripts y configs que se ejecutan en el VPS (Linux) deben quedar SIEMPRE con saltos de línea LF,
+# aunque en Windows git tenga core.autocrlf=true: con CRLF, bash falla con «\r: command not found».
+*.sh text eol=lf
+deploy/*.cjs text eol=lf
+deploy/*.conf text eol=lf
+deploy/env/* text eol=lf

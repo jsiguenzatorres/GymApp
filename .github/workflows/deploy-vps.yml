@@ -1,0 +1,36 @@
+name: Deploy — VPS Hostinger
+
+# ⚠️ SOLO MANUAL por ahora (workflow_dispatch). GymApp sigue publicado en Railway (API) + Vercel (web)
+# mediante cd.yml; este workflow queda listo para el día del traslado al VPS (docs/GUIA_DESPLIEGUE_VPS.md).
+#
+# Para pasar al VPS de forma definitiva:
+#   1. Hacer el corte (DNS, variables, webhooks, app móvil) según la guía.
+#   2. Cambiar el disparador de aquí abajo por:   push: { branches: [main] }
+#   3. Desactivar cd.yml (Railway/Vercel) para no desplegar en los dos lados a la vez.
+on:
+  workflow_dispatch: {}
+
+# Un despliegue nunca se cancela a la mitad.
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Desplegar GymApp al VPS de Hostinger
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 40
+    steps:
+      - name: Conectar por SSH y correr deploy/deploy.sh
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 22
+          # La compilación de Next.js en el VPS tarda varios minutos; la acción corta a los 10 por omisión.
+          command_timeout: 30m
+          script: |
+            cd /home/deploy/gymapp
+            ./deploy/deploy.sh

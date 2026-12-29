@@ -102,6 +102,7 @@ CREATE EXTENSION IF NOT EXISTS "pg_cron";       -- jobs dentro de Postgres
 - **Fase 1–2 (MVP–Growth):** Railway.app aloja `apps/api` **y** `apps/web` (Next.js corre perfectamente como servicio Node en Railway, no es exclusivo de Vercel) — una sola factura/plataforma en vez de repartir entre Vercel + Railway, ~$50–300/mes.
 - **Supabase se mantiene SIEMPRE separado**, sin importar la fase — es el proveedor de PostgreSQL (con backups/point-in-time recovery administrados) y Storage. Nunca migrar la base de datos a un VPS ni auto-hospedar Postgres: GymApp maneja pagos, DUI/NIT y (a futuro) datos biométricos — el riesgo de administrar eso uno mismo no vale el ahorro.
 - **VPS genérico (ej. Hostinger) descartado para esta fase**: aunque más barato, transfiere al equipo la carga operativa (backups, parches de seguridad, SSL, uptime a las 2am) que Railway ya resuelve. Reconsiderar solo si el proyecto ya factura lo suficiente como para justificar tener/contratar a alguien dedicado a administrar esa infraestructura.
+  - **Actualización (dic 2026, [ADR-012](docs/adr/ADR-012-vps-hostinger-hosting.md)):** se dejó **preparado** el despliegue de API + web en el VPS de Hostinger que ya opera Nexus Finance (`deploy/`, `docs/GUIA_DESPLIEGUE_VPS.md`), **sin publicar**. Hoy producción sigue siendo Railway (API) + Vercel (web). Supabase no cambia.
 - **Fase 3+ (Scale):** AWS ECS Fargate + RDS + ElastiCache — $2,000–8,000/mes
 - **CDN/WAF:** Cloudflare (todas las fases)
 
@@ -661,6 +662,7 @@ Ver carpeta `docs/adr/`:
 | [ADR-009](docs/adr/ADR-009-access-control-phasing.md)    | QR propio P1 → Kisi/NFC P2 → HID/Facial P3                                |
 | [ADR-010](docs/adr/ADR-010-edge-computing-access.md)     | Raspberry Pi edge para decisiones de acceso offline                       |
 | [ADR-011](docs/adr/ADR-011-supabase-backup-strategy.md)  | Respaldo diario propio (pg_dump → R2) mientras Supabase está en plan Free |
+| [ADR-012](docs/adr/ADR-012-vps-hostinger-hosting.md)     | API + web en el VPS de Hostinger (preparado, pendiente de corte)          |
 
 ---
 

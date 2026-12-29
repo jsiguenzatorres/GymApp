@@ -19,6 +19,14 @@ async function bootstrap() {
   app.use(json({ limit: '20mb' }));
   app.use(urlencoded({ limit: '20mb', extended: true }));
 
+  // Detrás de un proxy (nginx en el VPS, o el de Railway) la IP real del cliente llega en X-Forwarded-For.
+  // Sin esto req.ip es la del proxy: el rate limit (Throttler) sería UN solo contador para todos los
+  // usuarios y la huella de sesión (IP + User-Agent) perdería la IP. TRUST_PROXY_HOPS = nº de proxies delante.
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .set('trust proxy', Number(process.env.TRUST_PROXY_HOPS ?? 1));
+
   // Global prefix
   app.setGlobalPrefix('api');
 
