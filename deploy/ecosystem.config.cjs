@@ -26,6 +26,7 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
         PORT: 4050,
+        LISTEN_HOST: '127.0.0.1',
       },
       max_memory_restart: '1G',
       autorestart: true,

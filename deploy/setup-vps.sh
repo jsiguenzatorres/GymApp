@@ -53,7 +53,8 @@ su - deploy -c "ssh-keyscan -t ed25519 github.com >> /home/deploy/.ssh/known_hos
 echo "==> [3/4] Clonar el repositorio"
 if [ -d "$REPO_DIR/.git" ]; then
   echo "    ya clonado en $REPO_DIR"
-elif su - deploy -c "ssh -o BatchMode=yes -T git@github-gymapp" 2>&1 | grep -q "successfully authenticated"; then
+# `|| true`: GitHub cierra `ssh -T` con código 1 aunque acepte la llave, y con pipefail eso parecería un rechazo.
+elif { su - deploy -c "ssh -o BatchMode=yes -T git@github-gymapp" 2>&1 || true; } | grep "successfully authenticated" >/dev/null; then
   su - deploy -c "git clone $REPO_SSH $REPO_DIR"
 else
   echo

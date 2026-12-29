@@ -53,14 +53,14 @@ check_env() {
   for key in "$@"; do
     local val
     val="$(grep -E "^${key}=" "$file" | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//' || true)"
-    if [ -z "$val" ] || [ "$val" = "CAMBIAR" ]; then missing="$missing $key"; fi
+    if [ -z "$val" ] || [[ "$val" == *CAMBIAR* ]]; then missing="$missing $key"; fi
   done
   if [ -n "$missing" ]; then
     echo "ERROR: en $file faltan o siguen en «CAMBIAR»:$missing" >&2
     exit 1
   fi
 }
-check_env "$API_ENV" DATABASE_URL DIRECT_URL JWT_SECRET JWT_REFRESH_SECRET ENCRYPTION_KEY QR_SECRET CORS_ORIGINS GEMINI_API_KEY1
+check_env "$API_ENV" DATABASE_URL DIRECT_URL JWT_SECRET JWT_REFRESH_SECRET ENCRYPTION_KEY QR_SECRET CORS_ORIGINS SUPABASE_SERVICE_ROLE_KEY GEMINI_API_KEY1
 check_env "$WEB_ENV" API_URL NEXT_PUBLIC_API_URL AUTH_SECRET NEXTAUTH_URL
 
 # Aviso (no bloquea): el ref de la base de producción documentado en CLAUDE.md §20.
