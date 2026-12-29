@@ -40,7 +40,8 @@ if command -v node >/dev/null; then
   NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
   if [ "$NODE_MAJOR" -ge 20 ]; then ok "Node $(node -v)"; else bad "Node $(node -v): GymApp necesita >= 20"; fi
 else bad "Node no está instalado"; fi
-command -v pnpm  >/dev/null && ok "pnpm $(pnpm -v)" || warn "pnpm no está instalado (deploy/setup-vps.sh lo instala; GymApp usa pnpm 10)"
+# No se ejecuta `pnpm -v`: si pnpm es un shim de corepack, eso DESCARGA una versión (no es solo lectura).
+command -v pnpm  >/dev/null && ok "pnpm presente ($(readlink -f "$(command -v pnpm)")); setup-vps.sh fija 10.33.2 para el usuario deploy" || warn "pnpm no está instalado (corepack enable)"
 command -v pm2   >/dev/null && ok "pm2 $(pm2 -v)"  || bad  "pm2 no está instalado"
 command -v nginx >/dev/null && ok "nginx $(nginx -v 2>&1 | cut -d/ -f2)" || bad "nginx no está instalado"
 command -v certbot >/dev/null && ok "certbot instalado" || bad "certbot no está instalado (hace falta para el HTTPS)"
@@ -73,7 +74,7 @@ echo "== DNS (deben resolver a $VPS_IP)"
 for h in $WEB_HOST $API_HOST; do
   R=$(getent hosts "$h" | awk '{print $1}' | head -1)
   if [ "$R" = "$VPS_IP" ]; then ok "$h → $R"
-  elif [ -z "$R" ]; then bad "$h no resuelve (falta el registro DNS; el wildcard *.ianovatechsystems.com debería cubrirlo)"
+  elif [ -z "$R" ]; then bad "$h no resuelve: crear el registro A $h → $VPS_IP en el DNS de Hostinger (este dominio NO tiene comodín)"
   else warn "$h → $R (se esperaba $VPS_IP)"; fi
 done
 

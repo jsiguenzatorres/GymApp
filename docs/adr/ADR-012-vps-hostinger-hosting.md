@@ -12,7 +12,7 @@ Hoy GymApp corre en dos plataformas administradas: la API en Railway (`railway.t
 
 - El plan **Hobby de Vercel no permite uso comercial** (ToS), y subir a Pro/Railway Pro suma costo recurrente por dos proveedores.
 - Ya existe un **VPS de Hostinger** (32 GB de RAM, `72.61.4.66`) operado con éxito por el mismo equipo para Nexus Finance,
-  AuditMind, Agropoly y DTEs: usuario `deploy`, PM2, nginx, certbot, firewall y DNS comodín `*.ianovatechsystems.com`.
+  AuditMind, Agropoly y DTEs: usuario `deploy`, PM2, nginx, certbot, firewall y DNS en Hostinger (un registro A por subdominio; no hay comodín).
   La objeción original de CLAUDE.md (que el equipo asumiría backups, parches, SSL y uptime) ya está en buena parte absorbida:
   esa operación existe y está probada para los otros sistemas.
 

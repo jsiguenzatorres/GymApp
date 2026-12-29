@@ -28,6 +28,9 @@ if [ "$(id -u)" = "0" ]; then
   exit 1
 fi
 
+# pnpm es un shim de corepack: dentro del repo usa la versión de package.json (10.33.2) sin preguntar.
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
 cd "$REPO_DIR"
 
 # Un solo despliegue a la vez: dos `next build` sobre el mismo directorio se pisan.

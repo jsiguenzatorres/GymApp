@@ -27,15 +27,15 @@
                                   Supabase (PostgreSQL + Storage)  ← NO se mueve; sigue igual
 ```
 
-| Cosa           | Valor                                                                                                 |
-| -------------- | ----------------------------------------------------------------------------------------------------- |
-| Carpeta en VPS | `/home/deploy/gymapp` (usuario `deploy`, nunca root)                                                  |
-| Web            | PM2 `gymapp-web` · puerto **3050** · `https://gymapp.ianovatechsystems.com`                           |
-| API            | PM2 `gymapp-api` · puerto **4050** · `https://gymapp-api.ianovatechsystems.com`                       |
-| Base de datos  | Supabase (proyecto `iynirtcehmufkeaeniuy`, cuenta `familiasiguenzalopez@gmail.com`) — **sin cambios** |
-| DNS            | El comodín `*.ianovatechsystems.com → 72.61.4.66` ya cubre los dos subdominios                        |
-| Redis          | **No hace falta**: el código de la API no lo usa hoy                                                  |
-| Respaldos      | Siguen igual (GitHub Actions → R2); la base no vive en el VPS                                         |
+| Cosa           | Valor                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Carpeta en VPS | `/home/deploy/gymapp` (usuario `deploy`, nunca root)                                                                  |
+| Web            | PM2 `gymapp-web` · puerto **3050** · `https://gymapp.ianovatechsystems.com`                                           |
+| API            | PM2 `gymapp-api` · puerto **4050** · `https://gymapp-api.ianovatechsystems.com`                                       |
+| Base de datos  | Supabase (proyecto `iynirtcehmufkeaeniuy`, cuenta `familiasiguenzalopez@gmail.com`) — **sin cambios**                 |
+| DNS            | **Sin comodín:** hay que crear 2 registros A (`gymapp` y `gymapp-api` → `72.61.4.66`) en el DNS de Hostinger (paso 1) |
+| Redis          | **No hace falta**: el código de la API no lo usa hoy                                                                  |
+| Respaldos      | Siguen igual (GitHub Actions → R2); la base no vive en el VPS                                                         |
 
 **Puertos:** el VPS es compartido. Ya están ocupados (según los repos de cada sistema) 3000 (DTEs), 3002 y 4002 (Nexus),
 3008, 4003, 8003 y 3310 (AuditMind), 3040 (Agropoly). GymApp usa **3050 y 4050**. `deploy/preflight.sh` lo confirma en el
@@ -91,6 +91,15 @@ ssh root@72.61.4.66 "bash /tmp/preflight.sh"
 
 Tiene que terminar en «LISTO». Si algún puerto sale ocupado, cambiar 3050/4050 en `deploy/ecosystem.config.cjs`,
 `deploy/deploy.sh` (`API_PORT`/`WEB_PORT`), los dos `nginx-*.conf` y `API_URL` de `web.env.production.example`.
+
+**Registros DNS (único ✗ del preflight del 2026-12-29).** `ianovatechsystems.com` no tiene comodín: cada subdominio tiene su
+propio registro. En hPanel → Dominios → `ianovatechsystems.com` → DNS / Nameservers → _Administrar registros DNS_, crear **dos
+registros A**: `gymapp` → `72.61.4.66` y `gymapp-api` → `72.61.4.66` (TTL por defecto). Comprobar con
+`nslookup gymapp.ianovatechsystems.com` y `nslookup gymapp-api.ianovatechsystems.com`; certbot (paso 5) no funciona hasta que resuelvan.
+
+**Resultado del preflight del 2026-12-29 (VPS `72.61.4.66`):** Ubuntu 24.04, 31 GB de RAM (10.9 GB libres), 208 GB de disco,
+zona horaria UTC, Node 22.22, PM2 6.0, nginx 1.24, certbot, usuario `deploy`, puertos 3050/4050 libres y `nginx -t` correcto.
+`pnpm` del VPS es un shim de corepack (no se instala con `npm -g`): `setup-vps.sh` fija 10.33.2 para el usuario `deploy`.
 
 ### Paso 2 — Subir los cambios a GitHub
 

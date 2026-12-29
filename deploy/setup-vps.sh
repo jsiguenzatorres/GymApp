@@ -4,7 +4,7 @@
 #
 # Es IDEMPOTENTE: se puede repetir sin romper nada. NO toca nginx ni certbot (eso lo hacés vos a mano,
 # pasos 5 y 6 de docs/GUIA_DESPLIEGUE_VPS.md) y NO arranca la aplicación. Solo prepara:
-#   1. pnpm 10 (la versión que fija package.json)
+#   1. pnpm 10.33.2 (la versión que fija package.json) vía corepack, para el usuario deploy
 #   2. una llave SSH de solo lectura para que el VPS pueda clonar el repo privado (deploy key de GitHub)
 #   3. el clon del repo en /home/deploy/gymapp
 #   4. las plantillas de variables de entorno (si no existen), con permisos 600
@@ -25,12 +25,11 @@ PNPM_VERSION="10.33.2"
 if [ "$(id -u)" != "0" ]; then echo "Correr como root." >&2; exit 1; fi
 id deploy >/dev/null 2>&1 || { echo "No existe el usuario 'deploy'." >&2; exit 1; }
 
-echo "==> [1/4] pnpm $PNPM_VERSION"
-if command -v pnpm >/dev/null && [ "$(pnpm -v)" = "$PNPM_VERSION" ]; then
-  echo "    ya instalado"
-else
-  npm install -g "pnpm@$PNPM_VERSION"
-fi
+echo "==> [1/4] pnpm $PNPM_VERSION (corepack, solo para el usuario deploy)"
+# En este VPS /usr/bin/pnpm es un shim de corepack (no un pnpm global de npm): NO se usa `npm i -g pnpm`.
+# Se descarga la versión exacta que fija package.json al caché de `deploy`; no afecta a Nexus ni a los demás sistemas.
+su - deploy -c "cd /tmp && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack prepare pnpm@$PNPM_VERSION --activate"
+echo "    pnpm de deploy: $(su - deploy -c 'cd /tmp && pnpm -v')"
 
 echo "==> [2/4] Llave SSH de solo lectura para clonar el repo (deploy key)"
 install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
