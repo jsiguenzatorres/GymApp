@@ -21,7 +21,7 @@ GymApp es una plataforma SaaS B2B2C en LATAM (foco inicial El Salvador) que perm
 ## 2. ESTRUCTURA DEL MONOREPO
 
 ```
-C:\Sistemas\GymApp\
+E:\Sistemas\GymApp\
 ├── apps/
 │   ├── api/               ← NestJS 11 — backend REST + tRPC + WebSocket
 │   ├── web/               ← Next.js 15 — panel admin
