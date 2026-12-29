@@ -104,7 +104,7 @@ zona horaria UTC, Node 22.22, PM2 6.0, nginx 1.24, certbot, usuario `deploy`, pu
 ### Paso 2 — Subir los cambios a GitHub
 
 Commitear y subir `deploy/`, `.github/workflows/deploy-vps.yml`, `docs/GUIA_DESPLIEGUE_VPS.md`, `apps/api/src/main.ts` y
-`apps/web/next.config.ts`. **Ojo:** `cd.yml` despliega a Railway/Vercel en cada push a `main`, así que ese push **sí** reactualiza
+`apps/web/next.config.ts`. **Ojo:** Railway y Vercel despliegan cada push a `main` con su propia integración de GitHub (`cd.yml` es solo manual), así que ese push **sí** reactualiza
 la versión actual (con los dos cambios de código, que son compatibles). El VPS no se entera de nada.
 
 ### Paso 3 — Preparar el VPS (`setup-vps.sh`, dos pasadas)
@@ -179,7 +179,7 @@ ssh-keygen -t ed25519 -C "gymapp-github-actions" -f $env:TEMP\gymapp-actions -N 
 ```
 
 Probar con _Actions → Deploy — VPS Hostinger → Run workflow_. Para que despliegue solo en cada push, ver el encabezado del
-workflow (y **desactivar `cd.yml`**, o se desplegaría en los dos lados).
+workflow (y **desconectar el repo en Railway y Vercel**, o se desplegaría en los dos lados).
 
 ---
 
@@ -200,7 +200,7 @@ Orden recomendado, con la lista de lo que hoy apunta a Railway/Vercel y hay que 
    funcionando. Cambiar de dominio: sección 7.
 4. **Apagar** la API en Railway antes de un «:00» (ver advertencia de crons) y la web en Vercel (con un solo dominio nuevo, Vercel
    deja de recibir tráfico; además el plan Hobby de Vercel no permite uso comercial).
-5. **Cuando el VPS ya esté sirviendo bien:** en `deploy-vps.yml` cambiar el disparador a `push` en `main` y **borrar `cd.yml`**, `railway.toml`, `railway.web.toml` y `.vercelignore` (hasta ese momento `cd.yml` sigue desplegando a Railway/Vercel en cada push; borrarlo antes deja la producción actual sin actualizaciones, y activar el `push` antes de que existan los secretos del VPS haría fallar cada push).
+5. **Cuando el VPS ya esté sirviendo bien:** en `deploy-vps.yml` cambiar el disparador a `push` en `main` y **borrar `cd.yml`**, `railway.toml`, `railway.web.toml` y `.vercelignore` y **desconectar el repo en Railway y Vercel**, que son los que despliegan en cada push con su propia integración de GitHub (desconectarlos antes deja la producción actual sin actualizaciones, y activar el `push` antes de que existan los secretos del VPS haría fallar cada push).
 6. Cancelar las suscripciones de Railway y Vercel solo después del punto 3 (app móvil) y de confirmar que ya no llega tráfico a ellos. Pasar CLAUDE.md §3 y el workflow de CI/CD a «solo VPS».
 
 ## 6. Operación diaria

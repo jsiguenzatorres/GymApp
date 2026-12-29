@@ -25,7 +25,7 @@ GitHub Actions por SSH), pero **sin ejecutar ni publicar nada** hasta decidir el
 - Una sola instancia de la API (corre crons con `@nestjs/schedule`; en cluster se duplicarían).
 - **Supabase se mantiene como proveedor de PostgreSQL y Storage, sin cambios.** La decisión de «nunca auto-hospedar Postgres»
   de CLAUDE.md sigue vigente: lo que se mueve es solo el cómputo (Node), que no guarda estado. Los respaldos (ADR-011) no cambian.
-- El workflow `deploy-vps.yml` queda **solo manual** y `cd.yml` (Railway/Vercel) no se toca hasta el corte.
+- El workflow `deploy-vps.yml` queda **solo manual** y `cd.yml` (Railway/Vercel) también es solo manual: quien despliega en cada push es la integración de GitHub de Railway y Vercel, que sigue conectada hasta el corte.
 
 ## Alternativas consideradas
 
