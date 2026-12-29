@@ -18,7 +18,7 @@ Subir a Supabase Pro es la opción recomendada apenas el volumen o los ingresos 
 Implementar un mecanismo de respaldo propio, independiente del plan de Supabase, apoyado en acceso directo a Postgres (`pg_dump`) — no en una función propietaria de Supabase, por lo que funciona igual en cualquier plan:
 
 1. **Workflow de GitHub Actions** (`.github/workflows/supabase-backup.yml`) corre diario, genera un dump con `pg_dump -Fc` (formato custom, comprimido) contra el connection string de "Session pooler" de Supabase, y lo sube a un bucket dedicado en Cloudflare R2 (`gymapp-backups`, separado del bucket de storage de la app).
-2. **Retención de 30 días**: el mismo workflow borra del bucket los dumps más viejos que la ventana configurada.
+2. **Retención de 30 días**: el mismo workflow borra del bucket los dumps más viejos que la ventana configurada, conservando siempre los 30 más recientes aunque estén vencidos.
 3. **Validación mínima**: el workflow aborta sin subir nada si el dump generado es sospechosamente pequeño, y falla visiblemente (exit code ≠ 0) ante cualquier error de `pg_dump` o de la subida.
 4. **Efecto secundario deseado**: al conectarse a diario, este job también cuenta como actividad real contra la base de datos y evita que Supabase pause el proyecto Free por inactividad.
 5. **Restauración documentada** vía `scripts/restore-supabase-backup.sh` + `pg_restore`, con los pasos completos en `docs/GUIA_RESPALDOS_SUPABASE.md`.

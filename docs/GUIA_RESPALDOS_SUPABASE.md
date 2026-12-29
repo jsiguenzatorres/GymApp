@@ -62,7 +62,7 @@ El plan Free de Supabase no incluye backups automáticos ni point-in-time recove
 
 ## Notas
 
-- **Retención:** el workflow borra automáticamente del bucket los respaldos con más de 30 días — ajustable cambiando `RETENTION_DAYS` al inicio de `.github/workflows/supabase-backup.yml`.
+- **Retención:** el workflow borra automáticamente del bucket los respaldos con más de 30 días, pero conserva siempre los 30 más recientes sin importar su antigüedad — ajustable cambiando `RETENTION_DAYS` y `KEEP_LAST` al inicio de `.github/workflows/supabase-backup.yml`.
 - **Efecto secundario útil:** al conectarse a diario, este mismo job cuenta como actividad real contra la base de datos y evita que Supabase pause el proyecto Free por inactividad.
 - **Costo:** $0 adicional — corre dentro de los minutos gratis de GitHub Actions (un job de pocos minutos, una vez al día) y R2 no cobra egress; el almacenamiento de los dumps (unos pocos MB/GB para un solo gym) cae dentro de la capa gratuita de R2.
 - **Esto no es point-in-time recovery.** El peor caso de pérdida de datos es de hasta 24 horas (lo que pasó entre el último dump y el incidente). Si eso deja de ser aceptable, es momento de evaluar subir a Supabase Pro.
