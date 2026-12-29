@@ -68,7 +68,9 @@ async function bootstrap() {
   }
 
   const port = Number(process.env.PORT ?? 4000);
-  await app.listen(port);
+  // En el VPS (LISTEN_HOST=127.0.0.1) solo nginx debe alcanzar la API; sin la variable escucha en todas las interfaces.
+  const host = process.env.LISTEN_HOST;
+  await (host ? app.listen(port, host) : app.listen(port));
 
   logger.log(`GymApp API corriendo en puerto ${port}`);
   logger.log(`Entorno: ${process.env.NODE_ENV ?? 'development'}`);
