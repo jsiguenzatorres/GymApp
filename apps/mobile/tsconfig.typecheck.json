@@ -1,0 +1,15 @@
+{
+  // Fija los tipos de React 18: pnpm puede exponer los de React 19 (web) a las librerías de Expo.
+  // Va aparte de tsconfig.json porque Metro también usa esos "paths" para resolver módulos.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"],
+      "@gymapp/shared-types": ["../../packages/shared-types/src"],
+      "@gymapp/shared-schemas": ["../../packages/shared-schemas/src"],
+      "@gymapp/mobile-components": ["../../packages/mobile-components/src"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
+  }
+}

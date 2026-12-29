@@ -141,9 +141,9 @@ export default function AriaScreen() {
             <View style={styles.bubbleAria}>
               <Text style={styles.bubbleLabel}>ARIA</Text>
               <View style={styles.typingRow}>
-                <View style={[styles.typingDot, { animationDelay: '0ms' }]} />
-                <View style={[styles.typingDot, { animationDelay: '150ms' }]} />
-                <View style={[styles.typingDot, { animationDelay: '300ms' }]} />
+                <View style={styles.typingDot} />
+                <View style={styles.typingDot} />
+                <View style={styles.typingDot} />
               </View>
             </View>
           )}

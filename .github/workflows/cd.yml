@@ -1,8 +1,10 @@
 name: CD — Deploy to Railway
 
+# Solo manual: Railway y Vercel ya despliegan cada push a main con su propia
+# integración de GitHub. Este workflow necesita los secrets RAILWAY_TOKEN y
+# VERCEL_*, y se borra al completar el corte al VPS (docs/GUIA_DESPLIEGUE_VPS.md).
 on:
-  push:
-    branches: [main]
+  workflow_dispatch: {}
 
 jobs:
   deploy-api:

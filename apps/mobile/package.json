@@ -4,11 +4,12 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "build": "expo export",
+    "build": "expo export --platform ios --platform android",
     "dev": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "lint": "eslint app --ext .ts,.tsx"
+    "lint": "eslint app --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json"
   },
   "dependencies": {
     "@babel/runtime": "^7.29.7",

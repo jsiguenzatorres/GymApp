@@ -1,12 +1,12 @@
 name: Deploy — VPS Hostinger
 
 # ⚠️ SOLO MANUAL por ahora (workflow_dispatch). GymApp sigue publicado en Railway (API) + Vercel (web)
-# mediante cd.yml; este workflow queda listo para el día del traslado al VPS (docs/GUIA_DESPLIEGUE_VPS.md).
+# mediante la integración de GitHub de cada plataforma; este workflow queda listo para el día del traslado al VPS (docs/GUIA_DESPLIEGUE_VPS.md).
 #
 # Para pasar al VPS de forma definitiva:
 #   1. Hacer el corte (DNS, variables, webhooks, app móvil) según la guía.
 #   2. Cambiar el disparador de aquí abajo por:   push: { branches: [main] }
-#   3. Desactivar cd.yml (Railway/Vercel) para no desplegar en los dos lados a la vez.
+#   3. Desconectar el repo en Railway y Vercel (y borrar cd.yml) para no desplegar en los dos lados a la vez.
 on:
   workflow_dispatch: {}
 
